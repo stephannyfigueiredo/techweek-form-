@@ -1,16 +1,63 @@
-# React + Vite
+# TechWeek 2026 — Formulário de Inscrição
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Projeto desenvolvido em React com Vite para o formulário de inscrição do evento fictício **TechWeek 2026** (Projeto Guiado — Senai Maracanã).
 
-Currently, two official plugins are available:
+## Tecnologias utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React** + **Vite**
+- **React Hook Form** — gerenciamento de formulário e regras de validação
+- **React-Toastify** — notificações de erro de validação, cancelamento e acompanhamento de envio (`toast.promise`)
+- **SweetAlert2** — alerts personalizados de confirmação, sucesso, limpeza e toast de confirmação
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Validação em tempo real (`mode: 'onTouched'`) e no envio para os campos:
+  - **Nome completo** (obrigatório, mínimo de 3 caracteres)
+  - **E-mail** (obrigatório, formato válido)
+  - **Idade** (obrigatório, entre 16 e 100 anos)
+  - **Trilha** (`React Básico`, `React Avançado` ou `Node.js`)
+  - **Turno** (`Manhã` ou `Noite`)
+  - **Termos** (aceite obrigatório)
+- Toast de erro informando a quantidade de campos inválidos ao tentar enviar.
+- Modal de confirmação com resumo dos dados (`Confirmar` ou `Corrigir`).
+- Toast informativo ao optar por revisar/corrigir os dados.
+- Envio simulado com duração de 2 segundos (`src/utils/api.js`):
+  - E-mails terminados em `@erro.com` simulam falha no servidor.
+  - Demais e-mails concluem com sucesso, exibem modal de boas-vindas e limpam o formulário.
+- Botão **Limpar** com confirmação em modal de aviso antes de resetar os campos.
 
-## Expanding the Oxlint configuration
+## Estrutura de pastas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+src/
+├── components/
+│   └── FormInscricao.jsx
+├── utils/
+│   ├── alertas.js
+│   └── api.js
+├── App.css
+├── App.jsx
+├── index.css
+└── main.jsx
+```
+
+## Como executar
+
+1. Instale as dependências:
+
+```bash
+npm install
+```
+
+2. Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+3. Outros scripts disponíveis:
+
+```bash
+npm run lint   # executa o oxlint
+npm run build  # gera o build de produção em dist/
+```
