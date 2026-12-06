@@ -1,0 +1,95 @@
+/* ===== Variáveis de cor: mude aqui para trocar o tema ===== */
+:root {
+  --principal: #7c3aed;
+  --principal-escuro: #6d28d9;
+  --erro: #dc2626;
+  --texto: #1e293b;
+  --cinza: #64748b;
+  --borda: #cbd5e1;
+  --fundo: #f5f3ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+/* ===== Página ===== */
+.pagina { max-width: 480px; margin: 40px auto; padding: 0 16px; }
+header { text-align: center; margin-bottom: 24px; }
+header h1 { margin: 0; color: var(--principal); font-size: 2rem; }
+header p { margin: 4px 0 0; color: var(--cinza); }
+
+/* ===== Formulário ===== */
+.formulario {
+  background: #fff;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.12);
+}
+
+.campo { display: flex; flex-direction: column; margin-bottom: 16px; }
+.campo > label, .rotulo { font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+
+input[type='text'], input[type='email'], input[type='number'], select {
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--principal);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+/* Campo com erro */
+.invalido { border-color: var(--erro) !important; background: #fef2f2; }
+.erro { color: var(--erro); font-size: 0.82rem; margin-top: 4px; }
+
+.opcoes { display: flex; gap: 20px; }
+.opcoes label, .check { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+
+/* ===== Botões ===== */
+.botoes { display: flex; gap: 12px; margin-top: 8px; }
+.botoes button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--principal);
+  color: #fff;
+}
+
+.botoes button:hover:not(:disabled) { background: var(--principal-escuro); }
+.botoes button:disabled { opacity: 0.6; cursor: not-allowed; }
+.botoes .secundario { background: #fff; color: var(--principal); border: 2px solid var(--principal); }
+.botoes .secundario:hover { background: var(--fundo) !important; }
+
+/* ===== Alerts personalizados (SweetAlert2) ===== */
+.swal2-popup.alerta-popup { border-radius: 16px; border-top: 6px solid var(--principal); }
+.swal2-title.alerta-titulo { color: var(--principal); }
+
+.swal2-actions .alerta-botao {
+  margin: 0 6px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.swal2-actions .alerta-confirmar { background: var(--principal); color: #fff; }
+.swal2-actions .alerta-cancelar { background: #e2e8f0; color: var(--texto); }
+.swal2-actions .alerta-perigo { background: var(--erro); color: #fff; }
+
+.resumo { text-align: left; list-style: none; padding: 0; margin: 0; line-height: 1.8; }
